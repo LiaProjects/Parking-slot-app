@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8001:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./parking.db
+    volumes:
+      - ./data:/app/data
+      - ./parking.db:/app/parking.db
+    restart: unless-stopped

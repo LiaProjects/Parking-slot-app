@@ -107,9 +107,17 @@ button[type="submit"]:hover {
 }
 
 .message {
-    color: #c0392b;
     font-weight: bold;
     margin-top: 15px;
+    font-size: 18px;
+}
+
+.message.success {
+    color: #27ae60;
+}
+
+.message.error {
+    color: #c0392b;
 }
 
 /* ---------- DATE BUTTONS ---------- */
@@ -339,7 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
 </div>
 
 {% if message %}
-<p class="message">{{ message }}</p>
+<p class="message {% if 'καταχωρήθηκε' in message %}success{% else %}error{% endif %}">{{ message }}</p>
 {% endif %}
 
 <h2>Διαθέσιμες θέσεις για τις επόμενες 2 εργάσιμες ημέρες</h2>
